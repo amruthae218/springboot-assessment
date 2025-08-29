@@ -1,0 +1,22 @@
+-- Database Schema for Webhook Application Testing
+-- This script creates the tables needed for testing the SQL query
+
+-- Drop tables if they exist (for clean testing)
+DROP TABLE IF EXISTS EMPLOYEE;
+DROP TABLE IF EXISTS DEPARTMENT;
+
+-- Create DEPARTMENT table
+CREATE TABLE DEPARTMENT (
+    DEPARTMENT_ID INT PRIMARY KEY,
+    DEPARTMENT_NAME VARCHAR(100) NOT NULL
+);
+
+-- Create EMPLOYEE table
+CREATE TABLE EMPLOYEE (
+    EMP_ID INT PRIMARY KEY,
+    FIRST_NAME VARCHAR(50) NOT NULL,
+    LAST_NAME VARCHAR(50) NOT NULL,
+    DEPARTMENT INT NOT NULL,
+    DOB DATE NOT NULL,
+    FOREIGN KEY (DEPARTMENT) REFERENCES DEPARTMENT(DEPARTMENT_ID)
+);
